@@ -210,7 +210,7 @@ Manage and verify sending domains, and the custom link domains under them
 | GET | `/v1/domains` | List domains |
 | POST | `/v1/domains` | Add a domain |
 | GET | `/v1/domains/{id}` | Get domain details |
-| PATCH | `/v1/domains/{id}` | Turn inbound receiving on or off |
+| PATCH | `/v1/domains/{id}` | Update domain settings |
 | DELETE | `/v1/domains/{id}` | Delete a domain |
 | GET | `/v1/domains/claim` | Get the claim record for a domain |
 | POST | `/v1/domains/claim` | Claim a domain held by another account |
