@@ -4,7 +4,7 @@ Every operation in the SMTPfast API, generated from the live OpenAPI spec (`http
 
 Base URL `https://smtpfa.st/api`, auth `Authorization: Bearer <API_KEY>`. For fields, examples and gotchas, read `api-reference.md`; for anything it does not cover, fetch the spec.
 
-169 operations.
+189 operations.
 
 ## Logs
 
@@ -29,6 +29,8 @@ Send and track transactional emails
 | POST | `/v1/emails/{id}/share` | Create a share link for a sent email |
 | GET | `/v1/emails/metrics` | Retrieve email metrics |
 | GET | `/v1/emails/clicked-links` | List clicked links |
+| POST | `/v1/emails/validate` | Validate an email address |
+| POST | `/v1/emails/validate/batch` | Validate up to 100 addresses |
 
 ## Receiving
 
@@ -114,6 +116,9 @@ Manage subscribers, subscription status, and custom properties
 | GET | `/v1/topics/{id}` | Retrieve a topic |
 | PATCH | `/v1/topics/{id}` | Update a topic |
 | DELETE | `/v1/topics/{id}` | Delete a topic |
+| GET | `/v1/events` | List events |
+| POST | `/v1/events` | Send an event |
+| POST | `/v1/events/send` | Send an event (Resend path) |
 
 ## Account
 
@@ -152,6 +157,28 @@ The plan, usage against its limits, invoices, and Checkout and billing portal li
 | POST | `/v1/billing/checkout` | Get a link to start or change a plan |
 | POST | `/v1/billing/portal` | Get a link to the billing portal |
 | GET | `/v1/billing/invoices` | List invoices |
+
+## Automations
+
+Flows each contact goes through on their own: a trigger, then emails, waits and conditions, in Resend-compatible steps and connections
+
+| Method | Path | Summary |
+| --- | --- | --- |
+| GET | `/v1/automations` | List automations |
+| POST | `/v1/automations` | Create an automation |
+| GET | `/v1/automations/{id}` | Get an automation |
+| PATCH | `/v1/automations/{id}` | Update an automation |
+| DELETE | `/v1/automations/{id}` | Delete an automation |
+| POST | `/v1/automations/{id}/publish` | Publish an automation |
+| POST | `/v1/automations/{id}/activate` | Activate an automation |
+| POST | `/v1/automations/{id}/pause` | Pause an automation |
+| POST | `/v1/automations/{id}/resume` | Resume an automation |
+| POST | `/v1/automations/{id}/archive` | Archive an automation |
+| GET | `/v1/automations/{id}/metrics` | Get automation metrics |
+| GET | `/v1/automations/{id}/runs` | List automation runs |
+| POST | `/v1/automations/{id}/runs` | Start an automation run |
+| GET | `/v1/automations/{id}/runs/{runId}` | Get an automation run |
+| POST | `/v1/automations/{id}/runs/{runId}/cancel` | Cancel an automation run |
 
 ## Suppressions
 
