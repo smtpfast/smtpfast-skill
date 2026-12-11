@@ -4,7 +4,7 @@ Every operation in the SMTPfast API, generated from the live OpenAPI spec (`http
 
 Base URL `https://smtpfa.st/api`, auth `Authorization: Bearer <API_KEY>`. For fields, examples and gotchas, read `api-reference.md`; for anything it does not cover, fetch the spec.
 
-189 operations.
+190 operations.
 
 ## Logs
 
@@ -174,6 +174,7 @@ Flows each contact goes through on their own: a trigger, then emails, waits and 
 | POST | `/v1/automations/{id}/pause` | Pause an automation |
 | POST | `/v1/automations/{id}/resume` | Resume an automation |
 | POST | `/v1/automations/{id}/archive` | Archive an automation |
+| POST | `/v1/automations/{id}/steps/{key}/test` | Send a test of an automation email step |
 | GET | `/v1/automations/{id}/metrics` | Get automation metrics |
 | GET | `/v1/automations/{id}/runs` | List automation runs |
 | POST | `/v1/automations/{id}/runs` | Start an automation run |
