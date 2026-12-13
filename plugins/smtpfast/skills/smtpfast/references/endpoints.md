@@ -4,7 +4,7 @@ Every operation in the SMTPfast API, generated from the live OpenAPI spec (`http
 
 Base URL `https://smtpfa.st/api`, auth `Authorization: Bearer <API_KEY>`. For fields, examples and gotchas, read `api-reference.md`; for anything it does not cover, fetch the spec.
 
-190 operations.
+198 operations.
 
 ## Logs
 
@@ -81,6 +81,19 @@ Addresses on your own domains organised as mailboxes: threads, labels, folders a
 | DELETE | `/v1/inboxes/{inbox_id}/drafts/{draft_id}` | Delete a draft |
 | GET | `/v1/inboxes/{inbox_id}/drafts/{draft_id}/attachments/{attachment_id}` | Retrieve a draft attachment |
 | POST | `/v1/inboxes/{inbox_id}/drafts/{draft_id}/send` | Send a draft |
+
+## Agents
+
+An inbox and an API key limited to it, made, suspended, rotated and deleted in one call
+
+| Method | Path | Summary |
+| --- | --- | --- |
+| GET | `/v1/agents` | List agents |
+| POST | `/v1/agents` | Create agent |
+| GET | `/v1/agents/{id}` | Get agent |
+| PATCH | `/v1/agents/{id}` | Update agent |
+| DELETE | `/v1/agents/{id}` | Delete agent |
+| POST | `/v1/agents/{id}/rotate-key` | Rotate agent key |
 
 ## Contacts
 
@@ -321,3 +334,5 @@ Email sending analytics and metrics
 | Method | Path | Summary |
 | --- | --- | --- |
 | GET | `/v1/analytics` | Get analytics |
+| GET | `/v1/deliverability` | Get deliverability insights |
+| GET | `/v1/reports/deliverability` | Get the monthly deliverability report |
