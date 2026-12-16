@@ -4,7 +4,7 @@ Every operation in the SMTPfast API, generated from the live OpenAPI spec (`http
 
 Base URL `https://smtpfa.st/api`, auth `Authorization: Bearer <API_KEY>`. For fields, examples and gotchas, read `api-reference.md`; for anything it does not cover, fetch the spec.
 
-199 operations.
+200 operations.
 
 ## Feedback
 
@@ -330,6 +330,7 @@ Hosted signup forms that add contacts
 | GET | `/v1/forms/{id}` | Retrieve a signup form |
 | PATCH | `/v1/forms/{id}` | Update a signup form |
 | DELETE | `/v1/forms/{id}` | Delete a signup form |
+| GET | `/v1/forms/{id}/submissions` | List form submissions |
 | GET | `/v1/forms/{id}/pending` | List pending signups |
 | POST | `/v1/forms/{id}/pending/approve-all` | Approve all pending signups |
 | DELETE | `/v1/forms/{id}/pending/{pendingId}` | Remove a pending signup |
