@@ -4,7 +4,7 @@ Every operation in the SMTPfast API, generated from the live OpenAPI spec (`http
 
 Base URL `https://smtpfa.st/api`, auth `Authorization: Bearer <API_KEY>`. For fields, examples and gotchas, read `api-reference.md`; for anything it does not cover, fetch the spec.
 
-200 operations.
+204 operations.
 
 ## Feedback
 
@@ -39,6 +39,7 @@ Send and track transactional emails
 | GET | `/v1/emails/clicked-links` | List clicked links |
 | POST | `/v1/emails/validate` | Validate an email address |
 | POST | `/v1/emails/validate/batch` | Validate up to 100 addresses |
+| POST | `/v1/emails/validate/estimate` | Estimate the cost of a validation batch |
 
 ## Receiving
 
@@ -117,6 +118,9 @@ Manage subscribers, subscription status, and custom properties
 | GET | `/v1/contacts` | List contacts |
 | POST | `/v1/contacts` | Create a contact |
 | DELETE | `/v1/contacts` | Delete contacts in bulk |
+| GET | `/v1/contacts/imports` | List contact imports |
+| GET | `/v1/contacts/imports/{id}` | Get a contact import |
+| POST | `/v1/contacts/imports/{id}/cancel` | Cancel a contact import |
 | GET | `/v1/contacts/export` | Export contacts |
 | GET | `/v1/segments` | List segments |
 | POST | `/v1/segments` | Create a segment |
