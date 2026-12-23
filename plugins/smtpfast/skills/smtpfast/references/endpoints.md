@@ -4,7 +4,7 @@ Every operation in the SMTPfast API, generated from the live OpenAPI spec (`http
 
 Base URL `https://smtpfa.st/api`, auth `Authorization: Bearer <API_KEY>`. For fields, examples and gotchas, read `api-reference.md`; for anything it does not cover, fetch the spec.
 
-204 operations.
+208 operations.
 
 ## Feedback
 
@@ -131,6 +131,8 @@ Manage subscribers, subscription status, and custom properties
 | GET | `/v1/contacts/{id}` | Retrieve a contact |
 | PATCH | `/v1/contacts/{id}` | Update a contact |
 | DELETE | `/v1/contacts/{id}` | Delete a contact |
+| POST | `/v1/segments/preview` | Preview segment rules |
+| POST | `/v1/segments/{id}/refresh` | Refresh a dynamic segment |
 | GET | `/v1/contacts/{id}/segments` | List a contact's segments |
 | POST | `/v1/contacts/{id}/segments/{segment_id}` | Add a contact to a segment |
 | DELETE | `/v1/contacts/{id}/segments/{segment_id}` | Remove a contact from a segment |
@@ -171,6 +173,8 @@ Members and invitations
 | POST | `/v1/team/invites` | Invite someone to the team |
 | GET | `/v1/team/invites/{id}` | Retrieve a pending invitation |
 | DELETE | `/v1/team/invites/{id}` | Revoke an invitation |
+| GET | `/v1/security-checks` | Get security checks |
+| POST | `/v1/security-checks/run` | Run security checks |
 
 ## Billing
 
