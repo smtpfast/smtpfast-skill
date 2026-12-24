@@ -4,7 +4,7 @@ Every operation in the SMTPfast API, generated from the live OpenAPI spec (`http
 
 Base URL `https://smtpfa.st/api`, auth `Authorization: Bearer <API_KEY>`. For fields, examples and gotchas, read `api-reference.md`; for anything it does not cover, fetch the spec.
 
-208 operations.
+214 operations.
 
 ## Feedback
 
@@ -203,6 +203,7 @@ Flows each contact goes through on their own: a trigger, then emails, waits and 
 | POST | `/v1/automations/{id}/pause` | Pause an automation |
 | POST | `/v1/automations/{id}/resume` | Resume an automation |
 | POST | `/v1/automations/{id}/archive` | Archive an automation |
+| POST | `/v1/automations/{id}/duplicate` | Duplicate an automation |
 | POST | `/v1/automations/{id}/steps/{key}/test` | Send a test of an automation email step |
 | GET | `/v1/automations/{id}/metrics` | Get automation metrics |
 | GET | `/v1/automations/{id}/runs` | List automation runs |
@@ -257,6 +258,11 @@ Reusable emails with variables, Resend-compatible: draft, publish, then send by 
 | DELETE | `/v1/templates/{id}` | Delete a template |
 | POST | `/v1/templates/{id}/publish` | Publish a template |
 | POST | `/v1/templates/{id}/duplicate` | Duplicate a template |
+| GET | `/v1/template-folders` | List template folders |
+| POST | `/v1/template-folders` | Create a template folder |
+| GET | `/v1/template-folders/{id}` | Get a template folder |
+| PATCH | `/v1/template-folders/{id}` | Rename a template folder |
+| DELETE | `/v1/template-folders/{id}` | Remove a template folder |
 
 ## Domains
 
