@@ -4,7 +4,7 @@ Every operation in the SMTPfast API, generated from the live OpenAPI spec (`http
 
 Base URL `https://smtpfa.st/api`, auth `Authorization: Bearer <API_KEY>`. For fields, examples and gotchas, read `api-reference.md`; for anything it does not cover, fetch the spec.
 
-214 operations.
+219 operations.
 
 ## Feedback
 
@@ -21,6 +21,8 @@ The event log behind the Logs page
 | Method | Path | Summary |
 | --- | --- | --- |
 | GET | `/v1/logs` | List email events |
+| GET | `/v1/logs/requests` | List API requests |
+| GET | `/v1/logs/requests/{id}` | Get an API request |
 
 ## Emails
 
@@ -358,4 +360,7 @@ Email sending analytics and metrics
 | --- | --- | --- |
 | GET | `/v1/analytics` | Get analytics |
 | GET | `/v1/deliverability` | Get deliverability insights |
+| GET | `/v1/deliverability/placement-tests` | List inbox placement tests |
+| POST | `/v1/deliverability/placement-tests` | Run an inbox placement test |
+| GET | `/v1/deliverability/placement-tests/{id}` | Get an inbox placement test |
 | GET | `/v1/reports/deliverability` | Get the monthly deliverability report |
