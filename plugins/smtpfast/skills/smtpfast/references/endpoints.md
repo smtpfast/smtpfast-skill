@@ -4,7 +4,7 @@ Every operation in the SMTPfast API, generated from the live OpenAPI spec (`http
 
 Base URL `https://smtpfa.st/api`, auth `Authorization: Bearer <API_KEY>`. For fields, examples and gotchas, read `api-reference.md`; for anything it does not cover, fetch the spec.
 
-219 operations.
+230 operations.
 
 ## Feedback
 
@@ -280,6 +280,12 @@ Manage and verify sending domains, and the custom link domains under them
 | GET | `/v1/domains/claim` | Get the claim record for a domain |
 | POST | `/v1/domains/claim` | Claim a domain held by another account |
 | POST | `/v1/domains/{id}/verify` | Verify a domain |
+| GET | `/v1/domains/{id}/forwarding-rules` | List forwarding rules |
+| POST | `/v1/domains/{id}/forwarding-rules` | Create a forwarding rule |
+| GET | `/v1/domains/{id}/forwarding-rules/{rule_id}` | Get a forwarding rule |
+| PATCH | `/v1/domains/{id}/forwarding-rules/{rule_id}` | Update a forwarding rule |
+| DELETE | `/v1/domains/{id}/forwarding-rules/{rule_id}` | Delete a forwarding rule |
+| POST | `/v1/domains/{id}/forwarding-rules/{rule_id}/resend-confirmation` | Resend forwarding confirmation links |
 | POST | `/v1/domains/{id}/domain-connect/cloudflare` | Set up sending DNS on Cloudflare in one click |
 | POST | `/v1/domains/{id}/domain-connect/cloudflare-inbound` | Set up receiving DNS on Cloudflare in one click |
 | GET | `/v1/link-domains` | List link domains |
@@ -289,6 +295,11 @@ Manage and verify sending domains, and the custom link domains under them
 | GET | `/v1/link-domains/{id}/domain-connect` | Check one-click DNS setup for a link domain |
 | POST | `/v1/link-domains/{id}/domain-connect` | Set up a link domain's DNS in one click |
 | POST | `/v1/link-domains/{id}/refresh` | Refresh a link domain's status |
+| GET | `/v1/dmarc/domains` | List DMARC monitored domains |
+| POST | `/v1/dmarc/domains` | Monitor a domain's DMARC reports |
+| GET | `/v1/dmarc/domains/{id}` | Get a DMARC monitored domain |
+| DELETE | `/v1/dmarc/domains/{id}` | Stop monitoring a domain |
+| GET | `/v1/dmarc/domains/{id}/sources` | List who sends as a domain |
 
 ## API Keys
 
