@@ -4,7 +4,7 @@ Every operation in the SMTPfast API, generated from the live OpenAPI spec (`http
 
 Base URL `https://smtpfa.st/api`, auth `Authorization: Bearer <API_KEY>`. For fields, examples and gotchas, read `api-reference.md`; for anything it does not cover, fetch the spec.
 
-230 operations.
+231 operations.
 
 ## Feedback
 
@@ -57,6 +57,7 @@ Inbound email: received messages and attachments
 | POST | `/v1/emails/receiving/{id}/reply` | Reply to a received email |
 | GET | `/v1/emails/receiving/{id}/attachments` | List attachments of a received email |
 | GET | `/v1/emails/receiving/{id}/attachments/{attachment_id}` | Get one attachment of a received email |
+| GET | `/v1/emails/receiving/{id}/attachments/{attachment_id}/text` | Get the text of an attachment |
 
 ## Inboxes
 
