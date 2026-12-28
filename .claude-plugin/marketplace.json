@@ -11,8 +11,8 @@
     {
       "name": "smtpfast",
       "source": "./plugins/smtpfast",
-      "description": "Send transactional email, receive inbound email, and manage contacts, domains, broadcasts, and webhooks through the SMTPfast (smtpfa.st) API.",
-      "version": "0.4.29",
+      "description": "Send and receive email with the SMTPfast (smtpfa.st) API: a skill with request examples, and a hosted MCP server whose tools can send email and broadcasts, change and delete data, and use paid credits in your SMTPfast team.",
+      "version": "0.4.30",
       "author": {
         "name": "SMTPfast",
         "url": "https://smtpfa.st"
