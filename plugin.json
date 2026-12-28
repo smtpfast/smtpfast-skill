@@ -1,6 +1,6 @@
 {
   "name": "smtpfast",
-  "version": "0.4.28",
+  "version": "0.4.29",
   "description": "Use the SMTPfast (smtpfa.st) email API from an agent: send transactional email, receive inbound email, manage contacts, sending domains, broadcasts, suppressions and webhooks, with copy-ready request examples and a hosted MCP server. Its MCP tools can send email and broadcasts, delete data, and manage agent keys; risky actions ask you to confirm.",
   "author": {
     "name": "SMTPfast",

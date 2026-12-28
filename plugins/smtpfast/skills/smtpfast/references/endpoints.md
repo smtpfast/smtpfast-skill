@@ -4,7 +4,7 @@ Every operation in the SMTPfast API, generated from the live OpenAPI spec (`http
 
 Base URL `https://smtpfa.st/api`, auth `Authorization: Bearer <API_KEY>`. For fields, examples and gotchas, read `api-reference.md`; for anything it does not cover, fetch the spec.
 
-231 operations.
+232 operations.
 
 ## Feedback
 
@@ -42,6 +42,7 @@ Send and track transactional emails
 | POST | `/v1/emails/validate` | Validate an email address |
 | POST | `/v1/emails/validate/batch` | Validate up to 100 addresses |
 | POST | `/v1/emails/validate/estimate` | Estimate the cost of a validation batch |
+| POST | `/v1/emails/review` | Review an email before you send it |
 
 ## Receiving
 
