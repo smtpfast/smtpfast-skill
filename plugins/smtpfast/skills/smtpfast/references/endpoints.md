@@ -1,8 +1,8 @@
 # SMTPfast endpoint index
 
-Every operation in the SMTPfast API, generated from the live OpenAPI spec (`https://smtpfa.st/api/v1/openapi.json`) by `scripts/sync-endpoints.mjs`. Do not edit by hand.
+Every operation in the SMTPfast API, generated from the SMTPfast OpenAPI spec by `scripts/sync-endpoints.mjs`. Do not edit by hand.
 
-Base URL `https://smtpfa.st/api`, auth `Authorization: Bearer <API_KEY>`. For fields, examples and gotchas, read `api-reference.md`; for anything it does not cover, fetch the spec.
+Base URL `https://smtpfa.st/api`, auth `Authorization: Bearer <API_KEY>`. For fields, examples and gotchas, read `api-reference.md`.
 
 232 operations.
 

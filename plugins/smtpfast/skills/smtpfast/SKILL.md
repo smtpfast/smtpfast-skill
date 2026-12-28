@@ -23,10 +23,10 @@ Trigger on requests like:
 - **Base URL:** `https://smtpfa.st/api`
 - **API version:** all endpoints are under `/v1`, so a full URL looks like `https://smtpfa.st/api/v1/emails`.
 - **Auth:** inside Claude, prefer the connected SMTPfast MCP server: it signs in with OAuth, so no key is needed. Direct HTTP calls send a Bearer token, `Authorization: Bearer sf_...`, with an API key created in the [SMTPfast dashboard](https://smtpfa.st). Two situations, two rules:
-  - **Calling the API yourself in a chat session:** ask the user for a key. Do not search files, shell history or environment variables for one.
+  - **Calling the API yourself in a chat session:** ask the user for a key. Do not search files, shell history or environment variables for one, and do not save it to a file or shell profile.
   - **Writing or running the user's backend code:** read the key from that app's environment or secret store, for example `process.env.SMTPFAST_API_KEY`, the same way the app reads its other secrets. Never hardcode it.
 
-  The examples below write the key as `sf_your_api_key`.
+  Send the key only to `https://smtpfa.st`. The examples below write it as `sf_your_api_key`.
 - **Content type:** `application/json`.
 - **Sending domain:** the `from` address must belong to a domain you have verified in SMTPfast (or a receiving subdomain the team added under one). If a send fails with a domain error, verify the domain first (see the Domains endpoints).
 - **Resend-compatible:** emails, templates, inboxes, contacts, segments and webhook events use Resend's paths and field names. Code written for Resend works with the base URL `https://smtpfa.st/api/v1` and an SMTPfast key.
@@ -70,7 +70,7 @@ if (!res.ok) throw new Error(`SMTPfast ${res.status}: ${await res.text()}`);
 const { id } = await res.json(); // { id: "..." }
 ```
 
-More languages (Python, PHP) are in `examples/send-email.md`.
+More languages (Python, PHP) are in `examples/send-email.md`. They are for the user's own project and make plain HTTP calls; do not install packages unless the user asks.
 
 ### Transactional or marketing (`category`)
 
@@ -185,7 +185,7 @@ Use a dedicated subdomain (for example `inbound.yourapp.com`) when the root doma
 
 ## The rest of the API
 
-How to use each endpoint, with fields and gotchas, is in `references/api-reference.md`. Load it when the task goes beyond sending. `references/endpoints.md` lists every operation in the API, generated from the live spec, so check it when you need an endpoint the reference does not mention. In brief:
+How to use each endpoint, with fields and gotchas, is in `references/api-reference.md`. Load it when the task goes beyond sending. `references/endpoints.md` lists every operation in the API, generated from the API spec, so check it when you need an endpoint the reference does not mention. In brief:
 
 - **Contacts** (`/v1/contacts`): create/list/update contacts, export, and organize them. See "Contacts" below for the bulk body and the re-subscribe rule.
 - **Segments** (`/v1/segments`): group contacts for targeting.
@@ -225,15 +225,15 @@ curl -X POST https://smtpfa.st/api/v1/contacts -H "Authorization: Bearer sf_your
 
 ## Webhooks
 
-Every webhook POST has the envelope `{ "type": "email.delivered", "timestamp": "...", "data": { ... } }`, signed with `X-SMTPfast-Signature` and `X-SMTPfast-Timestamp`. `email.bounced` carries `bounce_type` as Amazon SES sends it (`Permanent`, `Transient` or `Undetermined`) and `bounce_sub_type` (for example `General`, `NoEmail`, `MailboxFull`). The contact events and their payloads are listed at https://smtpfa.st/docs/webhooks#contact-events.
+Every webhook POST has the envelope `{ "type": "email.delivered", "timestamp": "...", "data": { ... } }`, signed with `X-SMTPfast-Signature` and `X-SMTPfast-Timestamp`. `email.bounced` carries `bounce_type` as Amazon SES sends it (`Permanent`, `Transient` or `Undetermined`) and `bounce_sub_type` (for example `General`, `NoEmail`, `MailboxFull`). Contact changes fire `contact.created`, `contact.updated`, `contact.deleted` and `contact.subscribed`. To see a real payload, read one event with `GET /v1/webhooks/{id}/events/{event_id}`.
 
-## MCP server and CLI
+## MCP server
 
-A hosted MCP server is at `https://smtpfa.st/api/mcp` (OAuth or API key), and a CLI (`npx smtpfast --help`) makes every endpoint a command.
+The hosted MCP server is at `https://smtpfa.st/api/mcp` (OAuth or API key). The SMTPfast Claude Code plugin already connects it.
 
-- The SMTPfast Claude Code plugin already includes the MCP server. Use the plugin **or** `claude mcp add`, not both, or the user ends up with two servers named smtpfast that each need a sign-in.
-- With `claude mcp add`, pass `--scope user` so the server works in every project; without it, it is saved for the current folder only.
-- OAuth can grant any scope except key and team management. A sign-in with no scopes requested gets email send and read, domain read, contact read and write, webhook read, logs read and inbound read. Templates are created and published with `email:send`.
+- If the user also added it with `claude mcp add`, they have two servers named smtpfast that each need a sign-in. Tell them; do not change their MCP settings yourself.
+- OAuth cannot grant `apikey:manage`, `team:manage`, `billing:read` or `billing:manage`. A sign-in with no scopes requested gets email send and read, domain read, contact read and write, webhook read, logs read and inbound read. Templates are created and published with `email:send`.
+- Tools that send email or delete data run as soon as they are called. SMTPfast asks the user itself only for broadcasts, domain deletes, bulk contact deletes, automations, `validate_emails` and agent keys, and only when their MCP client supports form elicitation. Unless the user already asked for that exact send or delete, confirm it with them before you call the tool.
 
 ## Handling responses and errors
 
@@ -258,4 +258,4 @@ Always check `res.ok` (or the status code) and surface the response body on fail
 
 ---
 
-By [SMTPfast](https://smtpfa.st). See the full interactive API reference and dashboard at [smtpfa.st](https://smtpfa.st). Built with help from [DevOps Daily](https://devops-daily.com).
+By [SMTPfast](https://smtpfa.st).

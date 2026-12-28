@@ -1,6 +1,6 @@
 # Send an email: examples
 
-Every example posts to `https://smtpfa.st/api/v1/emails` with an API key. The code takes the key as an argument: pass it in from your app's secret store, and never hardcode it. The curl example writes it as `sf_your_api_key`.
+Every example posts to `https://smtpfa.st/api/v1/emails` with an API key. They are code for the user's own project: pick the one that matches the HTTP client the project already uses, and do not install packages unless the user asks. The code takes the key as an argument: pass it in from your app's secret store, and never hardcode it. The curl example writes it as `sf_your_api_key`.
 
 ## curl
 

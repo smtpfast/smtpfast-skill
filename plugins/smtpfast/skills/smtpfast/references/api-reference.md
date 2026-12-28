@@ -2,7 +2,7 @@
 
 Base URL: `https://smtpfa.st/api` · Version prefix: `/v1` · Auth: `Authorization: Bearer <API_KEY>` on every request.
 
-All request/response bodies are JSON. IDs are prefixed strings (e.g. `email_abc123`, `contact_...`, `domain_...`). This is a condensed map. The always-current machine-readable spec is at `https://smtpfa.st/api/v1/openapi.json`; fetch it when you need a field this page does not list.
+All request/response bodies are JSON. IDs are prefixed strings (e.g. `email_abc123`, `contact_...`, `domain_...`). This is a condensed map; `endpoints.md` lists every operation. When you need a field neither page lists, ask the user or check the error message the API returns.
 
 ## Emails
 
