@@ -18,6 +18,18 @@ Drop it in and your agent knows the base URL, the auth model, the endpoints, and
 - **Contacts, segments, suppressions, broadcasts, domains, webhooks, API keys, analytics** (full endpoint map in the reference)
 - **Error handling** and retry guidance (400 vs 429 vs 5xx)
 
+## What the MCP server's tools can do
+
+The MCP server acts on your SMTPfast team with the scopes you approve at sign-in. Besides reading data, its tools can:
+
+- **Send email**: single, batch and template emails, inbox replies and forwards, and broadcasts to your contacts. A broadcast asks you to confirm the audience count before it sends.
+- **Delete data**: contacts, segments, topics, templates, broadcasts, forms, webhooks, received emails, inbox threads and drafts, link domains and sending domains. Deleting a sending domain or many contacts at once asks you to confirm first.
+- **Change access**: with the `apikey:manage` scope, create, update, rotate and delete agent keys, each with its own send limits and allowed recipients. Each of these asks you to confirm. The server cannot create other API keys, change team members or roles, or change billing.
+- **Change settings**: suppressions, webhooks, domain receiving and tracking, automations (publish, pause, enroll contacts) and contact data.
+- **Pay**: no tool spends money or changes your plan. Sends use your plan's normal email allowance.
+
+Approve only the scopes a task needs. A key with send or recipient limits keeps those limits over MCP.
+
 ## Install (Claude Code)
 
 This repo is a Claude Code plugin marketplace, so installing is two commands:
