@@ -4,7 +4,7 @@ Every operation in the SMTPfast API, generated from the SMTPfast OpenAPI spec by
 
 Base URL `https://smtpfa.st/api`, auth `Authorization: Bearer <API_KEY>`. For fields, examples and gotchas, read `api-reference.md`.
 
-232 operations.
+233 operations.
 
 ## Feedback
 
@@ -149,6 +149,7 @@ Manage subscribers, subscription status, and custom properties
 | DELETE | `/v1/topics/{id}` | Delete a topic |
 | GET | `/v1/events` | List events |
 | POST | `/v1/events` | Send an event |
+| GET | `/v1/events/{id}` | Get an event |
 | POST | `/v1/events/send` | Send an event (Resend path) |
 
 ## Account

@@ -1,7 +1,7 @@
 {
   "name": "smtpfast",
   "description": "Send and receive email with the SMTPfast (smtpfa.st) API: a skill with request examples, and a hosted MCP server whose tools can send email and broadcasts, change and delete data, and use paid credits in your SMTPfast team.",
-  "version": "0.4.30",
+  "version": "0.4.31",
   "author": {
     "name": "SMTPfast",
     "url": "https://smtpfa.st"
