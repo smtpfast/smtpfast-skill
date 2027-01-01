@@ -4,7 +4,7 @@ Every operation in the SMTPfast API, generated from the SMTPfast OpenAPI spec by
 
 Base URL `https://smtpfa.st/api`, auth `Authorization: Bearer <API_KEY>`. For fields, examples and gotchas, read `api-reference.md`.
 
-233 operations.
+234 operations.
 
 ## Feedback
 
@@ -298,6 +298,7 @@ Manage and verify sending domains, and the custom link domains under them
 | GET | `/v1/link-domains/{id}/domain-connect` | Check one-click DNS setup for a link domain |
 | POST | `/v1/link-domains/{id}/domain-connect` | Set up a link domain's DNS in one click |
 | POST | `/v1/link-domains/{id}/refresh` | Refresh a link domain's status |
+| GET | `/v1/dedicated-ips` | List dedicated IPs |
 | GET | `/v1/dmarc/domains` | List DMARC monitored domains |
 | POST | `/v1/dmarc/domains` | Monitor a domain's DMARC reports |
 | GET | `/v1/dmarc/domains/{id}` | Get a DMARC monitored domain |
